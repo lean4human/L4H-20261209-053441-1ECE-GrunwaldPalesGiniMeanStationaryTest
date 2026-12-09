@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The minimum arity n = 3 is included. Parameters can be zero, negative or equal, in keeping with §1 and §2.",
+      "clause": "dimension-and-parameters",
+      "conclusion": "Each choice of n, I and four parameters gives one comparison proposition and its corresponding stationary proposition.",
+      "definitions": "Fin n has n elements and labels the tuple positions from zero through n minus one. Relabeling the positions preserves all sums and coordinate conditions.",
+      "dependencies": "The universal arity and parameter types are Lean Nat and Mathlib Real. Fin n represents the paper’s fixed-length tuples.",
+      "hypotheses": "The bound n ≥ 3 on page 10 is an arity restriction. An integer satisfying it is represented uniquely by a natural number.",
+      "nonvacuity": "For n = 3 the positive half-line supplies an admissible interval, and every real quadruple is still in the quantified domain.",
+      "quantifiers": "For each natural number n with 3 ≤ n and each admissible interval I, the equivalence is asserted for every ordered quadruple of real parameters.",
+      "scope_and_credit": "The two authors’ §4 Conjecture 2 supplies the arity bound. The use of four real parameters follows the definition of Γₙ in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point zero is excluded. The types allow zero as the lower endpoint and an infinite upper endpoint.",
+      "clause": "positive-open-interval",
+      "conclusion": "The comparison side evaluates each x only when every coordinate is in that chosen interval.",
+      "definitions": "Set.Ioi 0 is the set of strictly positive reals. Order connectedness means that every point between any two members is a member.",
+      "dependencies": "The domain correspondence uses §1 page 1 and Mathlib’s real topology, Set.Ioi and Set.OrdConnected.",
+      "hypotheses": "The inclusion in Set.Ioi 0, openness in the real topology, order connectedness and nonemptiness together express exactly a nonempty open interval in the positive reals.",
+      "nonvacuity": "The positive half-line is open, order connected and nonempty. Its point 1 gives a constant tuple in every allowed dimension.",
+      "quantifiers": "I ranges over sets of real numbers for each fixed dimension. The interval predicates are hypotheses on each chosen I.",
+      "scope_and_credit": "Section 1 explicitly fixes a nonempty open real interval throughout the paper. Positive coordinates follow from the use of I as a subinterval of the positive reals in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If inf I is zero, fix a positive denominator and let the numerator approach zero. If I is unbounded above, fix a positive numerator and take arbitrarily large denominators. With positive lower bound a and finite upper bound b, all quotients are at least a/b.",
+      "clause": "quotient-infimum",
+      "conclusion": "The hypothesis sInf of that image equals zero is precisely the zero quotient-infimum assumption in Conjecture 2.",
+      "definitions": "The product I ×ˢ I supplies the pairs. Its image under z ↦ z.1 / z.2 is exactly the set whose real infimum appears on page 10.",
+      "dependencies": "Section 3 Theorems 5 and 6 use the same quotient set. Mathlib’s image, product and real conditional infimum implement it in the target.",
+      "hypotheses": "Every denominator is strictly positive, every quotient is positive, and a pair (a,a) yields 1 because I is nonempty. The image has a real conditional infimum.",
+      "nonvacuity": "On the positive half-line every positive y is the quotient y/1 and all quotients are positive. The quotient set is therefore the whole positive half-line and its infimum is zero.",
+      "quantifiers": "The image defining the quotient set ranges over all ordered choices of numerator and denominator in the same interval.",
+      "scope_and_credit": "This is the zero-infimum regime of §4 Conjecture 2. The two endpoint tests of Conjecture 1 apply in the positive finite-endpoint regime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parameter diagonals are retained. The power and logarithm conventions off the positive input domain have no effect on the quantified statement.",
+      "clause": "gini-mean",
+      "conclusion": "The two branches give the value G^[n]_{p,q} in §1. The same definition also supplies the (r,s) mean in the comparison and normalization.",
+      "definitions": "When p equals q the expression is exp of the p-power-weighted average of log x. When they differ it is the ratio of the p-power and q-power sums raised to 1/(p−q).",
+      "dependencies": "The formulas use Mathlib real powers, natural logarithm, exponential and finite sums over Fin n, matching the definitions on page 1.",
+      "hypotheses": "The mean is used on strictly positive tuples and n ≥ 3. Each real power in a denominator sum is positive, and p−q is nonzero in the ratio branch.",
+      "nonvacuity": "For the constant vector of ones the ratio is one, while the logarithmic numerator vanishes. Both branches return one.",
+      "quantifiers": "Each real parameter pair and each tuple x indexed by Fin n specifies one Gini mean for the chosen dimension.",
+      "scope_and_credit": "Grünwald and Páles recall Gini’s mean in §1. The conjecture and its exact comparisons are credited to the authors of the 2024 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal parameter pairs the inequality is equality. Open endpoints contribute no extra tuples to the universal comparison.",
+      "clause": "global-comparison",
+      "conclusion": "The Lean comparison predicate asserts the stated non-strict inequality on every tuple in the required order of parameter pairs.",
+      "definitions": "Section 2 defines Γₙ(I) as the set of ordered parameter pairs for which the lower mean G_{r,s} is bounded above by G_{p,q} on Iⁿ.",
+      "dependencies": "The correspondence uses relation (1) and the definition of Γₙ(I) on page 2, along with the separately checked mean formulas from page 1.",
+      "hypotheses": "Membership is required of each coordinate individually. Positivity follows from the admissibility of I, and there is no normalization condition on comparison tuples.",
+      "nonvacuity": "A nonempty I supplies constant comparison tuples. On the positive half-line the tuple (1/2,1,1) at the refuting parameters gives a strict failure.",
+      "quantifiers": "For fixed I, n and four real parameters, the comparison ranges over all n-tuples whose entries all belong to I.",
+      "scope_and_credit": "The left side of Grünwald and Páles’ Conjecture 2 is exactly this global comparison. TrureTuring’s witness establishes its failure at the disclosed parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The derivative remains defined at t = 1 for both branches and is one there. For positive unequal t values there is no extra sign restriction on the parameters.",
+      "clause": "characteristic-function-and-derivative",
+      "conclusion": "The value entering the stationary equation is the ordinary derivative χ′ from page 10, as obtained from the characteristic formula on page 2.",
+      "definitions": "The equal branch is t^p log t. The unequal branch is (t^p−t^q)/(p−q). The symbol deriv in the test differentiates that unary real function with respect to t.",
+      "dependencies": "Section 2 page 2 defines χ, and Lean uses Mathlib real powers and Mathlib.Analysis.Calculus.Deriv.Basic for ordinary real derivatives.",
+      "hypotheses": "On a neighborhood of each t > 0, both real powers and log are differentiable. The division in the unequal branch is by a fixed nonzero parameter difference.",
+      "nonvacuity": "For (r,s) = (1,0), χ′ is identically one on positive inputs. For (p,q) = (2,−1), the formula gives (2t+t⁻²)/3 there.",
+      "quantifiers": "The characteristic function is determined for each real pair and evaluated at positive real t. Its derivative is evaluated at each tested coordinate.",
+      "scope_and_credit": "The characteristic function is quoted from the authors’ §2 with both parameter regimes. Its derivatives for the refutation are formalized in the pinned TrureTuring source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real multiplier may be zero. The condition imposes no distinctness requirement on coordinates and admits the diagonal parameter branches.",
+      "clause": "normalized-stationary-test",
+      "conclusion": "Each qualifying tuple must satisfy 1 ≤ G_{p,q}(u). This test is a universal conditional and leaves the multiplier free for each tuple.",
+      "definitions": "The two derivative terms are evaluated at the same u k, with coefficient one on χ′_{p,q} and coefficient ρ on χ′_{r,s}.",
+      "dependencies": "Conjecture 2 on page 10 specifies the normalization, common multiplier and conclusion. Section 2 Lemma 3 gives the equivalent normalized characteristic sum at threshold one.",
+      "hypotheses": "Each u k is positive and G_{r,s}(u) equals one. The common-multiplier equations are a further antecedent on such tuples in the whole positive orthant.",
+      "nonvacuity": "The all-ones tuple has both means equal to one and both characteristic derivatives equal to one. It satisfies every derivative equation with ρ = −1.",
+      "quantifiers": "The universal tuple quantifier comes first. For each positive normalized u the antecedent asks for a single real ρ before quantifying over all coordinates k.",
+      "scope_and_credit": "The full positive domain and the shared multiplier are features of Grünwald and Páles’ Conjecture 2. The verified family establishes the whole conditional test for its parameter choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 6’s ratio constraint is automatic for positive normalized tuples at quotient infimum zero. Together with Lemma 3 it implies the direction from global comparison to the test.",
+      "clause": "biconditional",
+      "conclusion": "The target asks whether the two conditions are equivalent. In the counterexample the stationary predicate holds and Γₙ(I) membership fails, refuting the reverse implication.",
+      "definitions": "The left predicate is membership in Γₙ(I), and the right predicate is the universal conditional on normalized stationary tuples. Lean’s ↔ asserts both implications.",
+      "dependencies": "The correspondence uses §§1–2, Theorem 6 and §4 of the fixed paper. The independent disproof replay uses the fixed TrureTuring Result.counterexample_family and the admissible open half-line.",
+      "hypotheses": "Both implications take place under the positive open interval and zero quotient-infimum conditions and the given lower bound on n.",
+      "nonvacuity": "For n = 3 and I = (0,∞), the pairs (1,0) and (2,−1) satisfy the full test. On x = (1/2,1,1) the first mean is 5/6 and the cube of the second is 9/16, below (5/6)^3.",
+      "quantifiers": "After fixing n, I and a quadruple, the assertion compares the global inequality and stationary test for those same choices in both directions.",
+      "scope_and_credit": "The original biconditional is by Richárd Grünwald and Zsolt Páles in arXiv:2408.07658v1. TrureTuring supplies the subsequent formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ea06e0dfca2dccd62a9b87a2493e35fb9af960f8f84f4ad4ec5af10c1ec95c5",
+  "repository": "lean4human/L4H-20261209-053441-1ECE-GrunwaldPalesGiniMeanStationaryTest",
+  "reviewer_operation": "site-review-FV3_kU1UaQ4jVTNI1eDRuYRgAy1LcW3WvYaWAIsYd3A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint states the full conjecture in §4 page 10 under the nonempty open real interval convention of §1 page 1. The publication quantifies every n ≥ 3, every such I in the positive reals with quotient infimum zero and every ordered quadruple. The two formulas of the Gini mean and characteristic function agree with §§1–2, including parameter equality. Membership in Γₙ(I) is the universal pointwise comparison on Iⁿ, whereas the test examines every positive tuple with the first mean one and one real multiplier satisfying all derivative equations, requiring the other mean to be at least one. Theorem 6 and Lemma 3 yield the forward implication at quotient infimum zero. The reverse implication fails by the pinned TrureTuring family on the admissible open half-line. The Lean proposition retains both implications and the original authors are Richárd Grünwald and Zsolt Páles. The separate bounded-interval Conjecture 1 has a different hypothesis and endpoint criterion.",
+  "source_digest": "f55b75f79e2379ee9ffb0089b1efb31b178fe40327b0ff2a08dd4497ebfcce04",
+  "target_id": "proposition"
+}
