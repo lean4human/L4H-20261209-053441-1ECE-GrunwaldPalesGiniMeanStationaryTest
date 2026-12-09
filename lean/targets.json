@@ -24,6 +24,30 @@
           "value": "这个猜想问，当区间中两个正元素的比值可以任意接近零时，检查归一化后的驻点元组是否足以判定基尼平均的全局比较。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement retains repeated coordinates, parameter equality, n = 3, and intervals with lower endpoint zero or infinite upper endpoint. The ratio set is nonempty and bounded below by zero.",
+        "correspondence": {
+          "conclusion": "For each admissible choice the global comparison on Iⁿ is equivalent to requiring the second mean to be at least one on all qualifying positive tuples.",
+          "correspondence": "Fin n indexes exactly n entries. The quotient image is formed from all pairs in I, finite sums implement the means, and deriv at positive coordinates implements the ordinary derivative of χ. The existential multiplier precedes the coordinate quantifier.",
+          "definitions": "Section 1 defines both branches of the Gini mean and the interval convention. Section 2 defines Γₙ(I) by universal comparison and χ by its two real-parameter branches.",
+          "hypotheses": "The equivalence applies to every n ≥ 3, nonempty open interval of positive reals whose quotient set has infimum zero, and all four real parameters. Test tuples are positive, have the first mean equal to one, and admit a common real multiplier.",
+          "reviewer": "site-review-FV3_kU1UaQ4jVTNI1eDRuYRgAy1LcW3WvYaWAIsYd3A",
+          "scope": "The scope is the full biconditional of Conjecture 2 for quotient infimum zero. Conjecture 1 separately concerns two endpoint tests and a parameter-sum test on intervals with positive finite endpoints.",
+          "source_statement": "Section 4, Conjecture 2 on page 10 of arXiv:2408.07658v1 asks whether global comparison of the two Gini means is equivalent to their common-multiplier test on the positive normalized tuples."
+        },
+        "dependencies": "The source correspondence uses §§1–2 and §4 of arXiv:2408.07658v1. The frozen target imports Mathlib real powers and ordinary derivatives. The disproof separately uses the pinned TrureTuring family.",
+        "domains": "The dimension is natural with n ≥ 3. All parameters and tuple entries are real. The comparison is over Iⁿ, and the test is over positive tuples in the full orthant.",
+        "evidence": {
+          "audit_sha256": "b39bc8f032885465780ca5a298b7aff2e59be11920898aa37bb5e11e3d37d9f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ea06e0dfca2dccd62a9b87a2493e35fb9af960f8f84f4ad4ec5af10c1ec95c5"
+        },
+        "nonvacuity": "The positive half-line satisfies all interval conditions. The all-ones tuple qualifies with multiplier −1. The pinned family gives a passing test and a strict comparison failure for parameters (1,0) and (2,−1).",
+        "preparer": "site-publication-496eb9688eb3e68c4276bc3a131394b8126aedc9",
+        "reviewer": "site-review-FV3_kU1UaQ4jVTNI1eDRuYRgAy1LcW3WvYaWAIsYd3A",
+        "source_sha256": "f55b75f79e2379ee9ffb0089b1efb31b178fe40327b0ff2a08dd4497ebfcce04",
+        "target_digest": "058725924c09999ff4dcf856c70ad70746fa04c5f5fffc284e4ff7f1cb3d2c1e"
+      },
       "source": {
         "authors": [
           "Richárd Grünwald",
@@ -35,7 +59,7 @@
         "revision": "496eb9688eb3e68c4276bc3a131394b8126aedc9",
         "sha256": "f55b75f79e2379ee9ffb0089b1efb31b178fe40327b0ff2a08dd4497ebfcce04"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "058725924c09999ff4dcf856c70ad70746fa04c5f5fffc284e4ff7f1cb3d2c1e"
     }
   }

@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $n\\ge3$ be an integer, and let $r,s,p,q\\in\\mathbb{R}$. Write $((r,s),(p,q))\\in\\Gamma_n(I)$ when $G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)$ for every $x\\in I^n$. Is the following equivalence valid?",
+      "id": "dimension-and-parameters",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n →\n    ∀ (I : Set ℝ), I ⊆ Set.Ioi 0 → IsOpen I → I.OrdConnected → I.Nonempty →\n      sInf ((fun z : ℝ × ℝ => z.1 / z.2) '' (I ×ˢ I)) = 0 →\n      ∀ r s p q : ℝ, giniStationaryComparison n I r s p q ↔ giniStationaryTest n r s p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I\\subseteq(0,\\infty)$ be a nonempty open interval",
+      "id": "positive-open-interval",
+      "lean_fragment": "∀ (I : Set ℝ), I ⊆ Set.Ioi 0 → IsOpen I → I.OrdConnected → I.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient set is $I\\cdot I^{-1}=\\{a/b\\mid a,b\\in I\\}$. Its infimum is zero exactly when $\\inf I=0$ or $I$ is unbounded above.",
+      "id": "quotient-infimum",
+      "lean_fragment": "sInf ((fun z : ℝ × ℝ => z.1 / z.2) '' (I ×ˢ I)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in(0,\\infty)^n$, the Gini mean is\n$$G_{p,q}^{[n]}(x)=\n\\begin{cases}\n\\left(\\dfrac{\\sum_{i=1}^n x_i^p}{\\sum_{i=1}^n x_i^q}\\right)^{1/(p-q)}, & p\\ne q,\\\\\n\\exp\\!\\left(\\dfrac{\\sum_{i=1}^n x_i^p\\log x_i}{\\sum_{i=1}^n x_i^p}\\right), & p=q.\n\\end{cases}$$",
+      "id": "gini-mean",
+      "lean_fragment": "noncomputable def giniStationaryMean {n : ℕ} (p q : ℝ) (x : Fin n → ℝ) : ℝ :=\n  if p = q then\n    Real.exp ((∑ i, x i ^ p * Real.log (x i)) / (∑ i, x i ^ p))\n  else\n    ((∑ i, x i ^ p) / (∑ i, x i ^ q)) ^ (1 / (p - q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $((r,s),(p,q))\\in\\Gamma_n(I)$ when $G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)$ for every $x\\in I^n$.",
+      "id": "global-comparison",
+      "lean_fragment": "def giniStationaryComparison (n : ℕ) (I : Set ℝ) (r s p q : ℝ) : Prop :=\n  ∀ x : Fin n → ℝ, (∀ i, x i ∈ I) →\n    giniStationaryMean r s x ≤ giniStationaryMean p q x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t>0$, define the characteristic function by\n$$\\chi_{p,q}(t)=\n\\begin{cases}\n(t^p-t^q)/(p-q), & p\\ne q,\\\\\nt^p\\log t, & p=q.\n\\end{cases}$$\nThe prime in $\\chi'_{p,q}$ denotes the ordinary derivative in $t$.",
+      "id": "characteristic-function-and-derivative",
+      "lean_fragment": "noncomputable def giniStationaryChi (p q t : ℝ) : ℝ :=\n  if p = q then t ^ p * Real.log t else (t ^ p - t ^ q) / (p - q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $u=(u_1,\\ldots,u_n)\\in(0,\\infty)^n$ satisfying\n$$G_{r,s}^{[n]}(u)=1,\\qquad\n\\exists\\rho\\in\\mathbb R\\ \\forall k\\in\\{1,\\ldots,n\\},\\quad\n\\chi'_{p,q}(u_k)+\\rho\\chi'_{r,s}(u_k)=0,$$\none has\n$$1\\le G_{p,q}^{[n]}(u).$$",
+      "id": "normalized-stationary-test",
+      "lean_fragment": "def giniStationaryTest (n : ℕ) (r s p q : ℝ) : Prop :=\n  ∀ u : Fin n → ℝ, (∀ i, 0 < u i) → giniStationaryMean r s u = 1 →\n    (∃ ρ : ℝ, ∀ k,\n      deriv (giniStationaryChi p q) (u k) + ρ * deriv (giniStationaryChi r s) (u k) = 0) →\n    1 ≤ giniStationaryMean p q u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following equivalence valid?\n\n$$((r,s),(p,q))\\in\\Gamma_n(I)$$\nif and only if, for every $u=(u_1,\\ldots,u_n)\\in(0,\\infty)^n$ satisfying\n$$G_{r,s}^{[n]}(u)=1,\\qquad\n\\exists\\rho\\in\\mathbb R\\ \\forall k\\in\\{1,\\ldots,n\\},\\quad\n\\chi'_{p,q}(u_k)+\\rho\\chi'_{r,s}(u_k)=0,$$\none has\n$$1\\le G_{p,q}^{[n]}(u).$$",
+      "id": "biconditional",
+      "lean_fragment": "∀ r s p q : ℝ, giniStationaryComparison n I r s p q ↔ giniStationaryTest n r s p q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-496eb9688eb3e68c4276bc3a131394b8126aedc9",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the entire biconditional, including both branches of the means and characteristic functions. The fixed TrureTuring family gives a disproof on the open positive half-line.",
+      "credit": "Richárd Grünwald and Zsolt Páles posed Conjecture 2 in 2024. They established the normalized criterion of Theorem 6 and the bounded-interval characterization of Theorem 7. TrureTuring later formalized a counterexample family.",
+      "motivation": "Theorem 7 gives a stationary criterion with boundary cases for bounded intervals with positive endpoints. Conjecture 2 asks whether the normalized stationary test exhausts comparison when the quotient infimum is zero.",
+      "statement": "Let $I\\subseteq(0,\\infty)$ be a nonempty open interval with $\\inf(I\\cdot I^{-1})=0$, let $n\\ge3$ be an integer, and let $r,s,p,q\\in\\mathbb{R}$. Write $((r,s),(p,q))\\in\\Gamma_n(I)$ when $G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)$ for every $x\\in I^n$. Is the following equivalence valid?\n\n$$((r,s),(p,q))\\in\\Gamma_n(I)$$\nif and only if, for every $u=(u_1,\\ldots,u_n)\\in(0,\\infty)^n$ satisfying\n$$G_{r,s}^{[n]}(u)=1,\\qquad\n\\exists\\rho\\in\\mathbb R\\ \\forall k\\in\\{1,\\ldots,n\\},\\quad\n\\chi'_{p,q}(u_k)+\\rho\\chi'_{r,s}(u_k)=0,$$\none has\n$$1\\le G_{p,q}^{[n]}(u).$$",
+      "title": "Grünwald–Páles Conjecture 2 on the stationary test for Gini means"
+    },
+    "zh": {
+      "contribution": "Lean 目标表述完整双向等价关系，保留均值与特征函数的两种参数分支。固定版本的 TrureTuring 定理给出正半轴上的形式化否证。",
+      "credit": "Richárd Grünwald 与 Zsolt Páles 于 2024 年提出猜想 2，论文中的定理 6 和定理 7 分别给出归一化判据和有界区间刻画。TrureTuring 随后形式化了一族反例。",
+      "motivation": "定理 7 给出正有限端点情形中含边界情形的驻点判据。猜想 2 问比值下确界为零时，归一化驻点判据能否刻画全局比较。",
+      "statement": "设 $I\\subseteq(0,\\infty)$ 是满足 $\\inf(I\\cdot I^{-1})=0$ 的非空开区间，$n\\ge3$ 为整数，且 $r,s,p,q\\in\\mathbb{R}$。若对每个 $x\\in I^n$ 都有 $G_{r,s}^{[n]}(x)\\le G_{p,q}^{[n]}(x)$，记作 $((r,s),(p,q))\\in\\Gamma_n(I)$。下列等价关系是否成立？\n\n$$((r,s),(p,q))\\in\\Gamma_n(I)$$\n当且仅当对每个满足\n$$G_{r,s}^{[n]}(u)=1,\\qquad\n\\exists\\rho\\in\\mathbb R\\ \\forall k\\in\\{1,\\ldots,n\\},\\quad\n\\chi'_{p,q}(u_k)+\\rho\\chi'_{r,s}(u_k)=0,$$\n的 $u=(u_1,\\ldots,u_n)\\in(0,\\infty)^n$，都有\n$$1\\le G_{p,q}^{[n]}(u).$$",
+      "title": "Grünwald–Páles 关于基尼平均驻点判据的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-053441-1ECE-GrunwaldPalesGiniMeanStationaryTest",
+  "review_scope": {
+    "boundary_cases": "The statement retains repeated coordinates, parameter equality, n = 3, and intervals with lower endpoint zero or infinite upper endpoint. The ratio set is nonempty and bounded below by zero.",
+    "correspondence": {
+      "conclusion": "For each admissible choice the global comparison on Iⁿ is equivalent to requiring the second mean to be at least one on all qualifying positive tuples.",
+      "correspondence": "Fin n indexes exactly n entries. The quotient image is formed from all pairs in I, finite sums implement the means, and deriv at positive coordinates implements the ordinary derivative of χ. The existential multiplier precedes the coordinate quantifier.",
+      "definitions": "Section 1 defines both branches of the Gini mean and the interval convention. Section 2 defines Γₙ(I) by universal comparison and χ by its two real-parameter branches.",
+      "hypotheses": "The equivalence applies to every n ≥ 3, nonempty open interval of positive reals whose quotient set has infimum zero, and all four real parameters. Test tuples are positive, have the first mean equal to one, and admit a common real multiplier.",
+      "reviewer": "site-review-FV3_kU1UaQ4jVTNI1eDRuYRgAy1LcW3WvYaWAIsYd3A",
+      "scope": "The scope is the full biconditional of Conjecture 2 for quotient infimum zero. Conjecture 1 separately concerns two endpoint tests and a parameter-sum test on intervals with positive finite endpoints.",
+      "source_statement": "Section 4, Conjecture 2 on page 10 of arXiv:2408.07658v1 asks whether global comparison of the two Gini means is equivalent to their common-multiplier test on the positive normalized tuples."
+    },
+    "dependencies": "The source correspondence uses §§1–2 and §4 of arXiv:2408.07658v1. The frozen target imports Mathlib real powers and ordinary derivatives. The disproof separately uses the pinned TrureTuring family.",
+    "domains": "The dimension is natural with n ≥ 3. All parameters and tuple entries are real. The comparison is over Iⁿ, and the test is over positive tuples in the full orthant.",
+    "nonvacuity": "The positive half-line satisfies all interval conditions. The all-ones tuple qualifies with multiplier −1. The pinned family gives a passing test and a strict comparison failure for parameters (1,0) and (2,−1).",
+    "preparer": "site-publication-496eb9688eb3e68c4276bc3a131394b8126aedc9",
+    "reviewer": "site-review-FV3_kU1UaQ4jVTNI1eDRuYRgAy1LcW3WvYaWAIsYd3A",
+    "source_sha256": "f55b75f79e2379ee9ffb0089b1efb31b178fe40327b0ff2a08dd4497ebfcce04",
+    "target_digest": "058725924c09999ff4dcf856c70ad70746fa04c5f5fffc284e4ff7f1cb3d2c1e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richárd Grünwald",
+      "Zsolt Páles"
+    ],
+    "locator": "§4, Conjecture 2, p. 10. The nonempty open interval convention is in §1, p. 1. Section 2 defines the characteristic function on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Grünwald and Páles proved the ratio-constrained normalized criterion in Theorem 6 and the bounded-interval stationary characterization with boundary cases in Theorem 7. TrureTuring formalized a refutation of Conjecture 2 at commit 837f9c718ae0607cf45876459311ba4677717d22 in D5.S3.ArithSums.GiniStationaryTest.Result.result. Its counterexample_family supplies a counterexample on the positive half-line for every dimension at least three.",
+    "revision": "496eb9688eb3e68c4276bc3a131394b8126aedc9",
+    "sha256": "f55b75f79e2379ee9ffb0089b1efb31b178fe40327b0ff2a08dd4497ebfcce04"
+  },
+  "source_digest": "f55b75f79e2379ee9ffb0089b1efb31b178fe40327b0ff2a08dd4497ebfcce04",
+  "sources": {
+    "README.md": {
+      "sha256": "f55b75f79e2379ee9ffb0089b1efb31b178fe40327b0ff2a08dd4497ebfcce04"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen scoped BigOperators\n\nnoncomputable def giniStationaryMean {n : ℕ} (p q : ℝ) (x : Fin n → ℝ) : ℝ :=\n  if p = q then\n    Real.exp ((∑ i, x i ^ p * Real.log (x i)) / (∑ i, x i ^ p))\n  else\n    ((∑ i, x i ^ p) / (∑ i, x i ^ q)) ^ (1 / (p - q))\n\nnoncomputable def giniStationaryChi (p q t : ℝ) : ℝ :=\n  if p = q then t ^ p * Real.log t else (t ^ p - t ^ q) / (p - q)\n\ndef giniStationaryComparison (n : ℕ) (I : Set ℝ) (r s p q : ℝ) : Prop :=\n  ∀ x : Fin n → ℝ, (∀ i, x i ∈ I) →\n    giniStationaryMean r s x ≤ giniStationaryMean p q x\n\ndef giniStationaryTest (n : ℕ) (r s p q : ℝ) : Prop :=\n  ∀ u : Fin n → ℝ, (∀ i, 0 < u i) → giniStationaryMean r s u = 1 →\n    (∃ ρ : ℝ, ∀ k,\n      deriv (giniStationaryChi p q) (u k) + ρ * deriv (giniStationaryChi r s) (u k) = 0) →\n    1 ≤ giniStationaryMean p q u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n →\n    ∀ (I : Set ℝ), I ⊆ Set.Ioi 0 → IsOpen I → I.OrdConnected → I.Nonempty →\n      sInf ((fun z : ℝ × ℝ => z.1 / z.2) '' (I ×ˢ I)) = 0 →\n      ∀ r s p q : ℝ, giniStationaryComparison n I r s p q ↔ giniStationaryTest n r s p q\n",
+    "state": "preparing",
+    "target_digest": "058725924c09999ff4dcf856c70ad70746fa04c5f5fffc284e4ff7f1cb3d2c1e"
+  },
+  "target_id": "proposition"
+}
